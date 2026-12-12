@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#FFF0E9"/>
+  <rect x="9" y="9" width="46" height="46" rx="3" fill="#FFFDF8" stroke="#F27A54" stroke-width="2"/>
+  <path d="M32 9v46M9 32h46" stroke="#F27A54" stroke-opacity=".45" stroke-dasharray="3 3"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#D85D38">p</text>
+</svg>

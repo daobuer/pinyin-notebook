@@ -1,8 +1,14 @@
 import { defineConfig } from 'vite';
 
+const port = Number.parseInt(process.env.DEPLOY_RUN_PORT || '5000', 10);
+
 export default defineConfig({
+  build: {
+    target: 'es2019',
+    cssTarget: 'es2015',
+  },
   server: {
-    port: 5000,
+    port,
     host: '0.0.0.0',
     allowedHosts: true,
     hmr: {
