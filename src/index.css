@@ -1,7 +1,13 @@
+/*
+ * 拼音小练习全局样式表。
+ * 组织顺序：设计变量与基础元素 → 公共布局 → 首页 → 列表页 → 详情页 → 响应式覆盖。
+ * 所有布局均避免 flex gap、clamp() 和 aspect-ratio，以兼容 iOS 12。
+ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* :root 设计变量：集中维护主题橙、纸张色、正文色、练习格线和学习成功色，供所有组件复用。 */
 :root {
   --theme: #f27a54;
   --theme-dark: #d85d38;
@@ -81,6 +87,11 @@ p {
   margin: 0;
 }
 
+/*
+ * .site-shell（站点外壳）：包裹每页全部内容，设置整站暖白底色、正文字体和旧版 iOS 的盒模型兼容。
+ * .page-width（页面限宽容器）：限制首页、列表页和详情页正文宽度，并统一左右留白。
+ * .header-inner / .footer-inner（页眉/页脚内容容器）：与正文共享限宽规则，保证品牌、导航和正文边缘对齐。
+ */
 .site-shell {
   min-height: 100vh;
 }
@@ -96,6 +107,10 @@ p {
   padding-left: 32px;
 }
 
+/*
+ * .site-header（站点页眉）：固定页眉的纸张底色与底部边界，让导航区和学习正文清楚分层。
+ * .header-inner（页眉弹性行）：容纳品牌、三类导航和学习进度，用自动外边距分配左右区域。
+ */
 .site-header {
   position: relative;
   z-index: 10;
@@ -111,6 +126,11 @@ p {
   min-height: 88px;
 }
 
+/*
+ * .brand（品牌链接）：作用于返回首页的整块链接，横向组合田字格标识和中英文名称。
+ * .brand-mark（品牌田字格）：绘制橙色方形练习格；::before、::after 补出十字线，span 显示字母 p，i/b 是两枚橙色装饰圆点。
+ * .brand-name（品牌文字）：承载中文站名；内部 small 显示小号英文副标题，强化练习册品牌识别。
+ */
 .brand {
   display: -webkit-inline-box;
   display: inline-flex;
@@ -204,6 +224,10 @@ p {
   letter-spacing: 1.8px;
 }
 
+/*
+ * .main-nav（主导航）：作用于首页及声母、韵母、整体认读音节四个导航链接所在的 nav。
+ * .main-nav a（导航链接）：提供清晰的点击区域；::after 绘制橙色当前页下划线，:hover 和 aria-current 同步增强文字颜色。
+ */
 .main-nav {
   display: -webkit-box;
   display: flex;
@@ -243,6 +267,10 @@ p {
   background: var(--theme);
 }
 
+/*
+ * .header-progress（页眉学习进度）：作用于返回首页的进度链接，显示“我的进度”和已学数量。
+ * .progress-ring（进度圆环）：展示 learned/total 数字；旧版 display:-webkit-box 与新式 flex 回退保证 iOS 12 下仍可居中。
+ */
 .header-progress {
   display: -webkit-box;
   display: flex;
@@ -281,6 +309,14 @@ p {
   font-weight: 700;
 }
 
+/*
+ * .main-content（主内容）：语义化 main 的外层类，隔离路由切换时替换的页面内容。
+ * .home-hero（首页首屏）：组织左侧学习引导文案和右侧练习纸插画，建立充足的上下留白。
+ * .hero-copy（首屏文案列）：限定标题、简介与按钮区域宽度，避免长行影响阅读。
+ * .eyebrow（首屏 eyebrow 小标签）：展示“汉语拼音启蒙练习册”等引导语，其 span 插入橙色竖线作为视觉引导。
+ * .section-kicker（章节小标题）：供各页面章节使用，以橙色小号文字提示内容层级。
+ * .hero-copy h1 / .hero-description（首页主标题与简介）：控制大标题节奏、橙色重点词和正文阅读宽度。
+ */
 .main-content {
   min-height: 620px;
 }
@@ -364,6 +400,13 @@ p {
   line-height: 1.9;
 }
 
+/*
+ * .hero-actions（首屏操作区）：横向放置主按钮和文字链接，使用 margin 而非 flex gap 实现旧 Safari 间距。
+ * .button（通用按钮）：统一按钮/链接的点击高度、字重、圆角和轻移动效。
+ * .button-primary（主题主按钮）：橙色实底白字，用于“开始学拼音”，悬停时加深并轻微上移。
+ * .text-link（文字辅助链接）：用于“了解学习方法”，内部 span 箭头在悬停时向右移动。
+ * .hero-note（本地数据提示）：展示 63、249 等数据摘要；.note-line 是铅笔线，内部 i 是橙色圆点。
+ */
 .hero-actions {
   display: -webkit-box;
   display: flex;
@@ -445,6 +488,11 @@ p {
   background: #aaa59c;
 }
 
+/*
+ * .hero-practice（首页练习纸插画）：作用于右侧 ā/阿 示例纸，::before 叠加错层纸张形成厚度。
+ * .paper-tab（纸张书签）：右上角橙色标签，标记当前示例为“拼音 01”。
+ * .paper-caption（纸面说明）：放置“跟我读”和“ā · á · ǎ · à”四声示例，帮助解释练习内容。
+ */
 .hero-practice {
   position: relative;
   width: 355px;
@@ -502,6 +550,11 @@ p {
   letter-spacing: 2px;
 }
 
+/*
+ * .four-lines（四线三格容器）：用于所有带声调拼音，顶部/底部边框与 ::before、::after 组成四条横线和三个书写空间。
+ * .four-lines > span（四线三格文字）：绝对居中放置拼音，保证不同字符与声调符号都位于统一视觉基线。
+ * .demo-pinyin（首页示范注音）：放大首页 ā 的字号，同时保留四线三格公共结构。
+ */
 .four-lines {
   position: relative;
   border-top: 1px solid #d5aaa0;
@@ -551,6 +604,14 @@ p {
   line-height: 1;
 }
 
+/*
+ * .character-grid（田字格容器）：绘制汉字方格外框，::before/::after 生成横向和纵向虚线，规范汉字居中书写。
+ * .character-grid > span（田字格汉字）：使用本地楷体字体栈居中显示汉字，不加载任何远程字体。
+ * .demo-character（首页示范田字格）：设置首页“阿”字的大尺寸方格。
+ * .paper-word（首页例词）：展示“阿姨”，span 用于补充“ā yí”完整词语注音。
+ * .paper-corner（纸角折线）：右下角小三角折痕，使用 clip-path 和 WebKit 前缀增强纸张质感。
+ * .pencil（铅笔插画）：用纯色块、边框三角和内部 i 元素绘制笔身、笔尖、笔芯与橡皮，并保留 WebKit transform 前缀。
+ */
 .character-grid {
   position: relative;
   overflow: hidden;
@@ -673,6 +734,12 @@ p {
   background: #d8907d;
 }
 
+/*
+ * .continue-panel（继续学习区域）：容纳上次学习提示和入口卡片，与首屏保持适当间距。
+ * .continue-label（继续学习标签）：显示小色块和“上次学到”，span 是文字左侧的橙色标记。
+ * .continue-entry（继续学习链接）：包含大号拼音、所属分类、发音提示和右箭头，整体可点击并带翻纸式悬停效果。
+ * .continue-entry > i（继续学习箭头容器）：放置右箭头 SVG，引导返回上次详情页。
+ */
 .continue-panel {
   margin-bottom: 62px;
 }
@@ -755,6 +822,11 @@ p {
   margin-left: 10px;
 }
 
+/*
+ * .category-section（首页分类章节）：承载“选择一类，开始学习”及三张分类目录卡。
+ * .section-heading（通用章节标题行）：左侧排列 kicker 与 h2，右侧排列说明文字，在各首页章节复用。
+ * .category-grid（分类卡网格）：桌面端三列展示声母、韵母、整体认读音节，grid-gap 兼容 iOS 12。
+ */
 .category-section {
   padding-top: 18px;
   padding-bottom: 90px;
@@ -789,6 +861,15 @@ p {
   grid-gap: 20px;
 }
 
+/*
+ * .category-card（分类目录卡）：整张卡片是指向分类列表的链接，::before 为顶部类别色条，:hover 模拟纸卡抬起。
+ * .category-card-shengmu（声母卡修饰类）：由模板生成，使用默认橙色顶条并承载声母真实样例。
+ * .category-card-yunmu（韵母卡修饰类）：将顶条改为墨绿色，形成与声母卡的目录区分。
+ * .category-card-zhengti（整体认读卡修饰类）：使用灰色顶条，呼应整体认读音节的普通文字色。
+ * .category-topline（卡片顶部信息行）：排列类别序号和数量，i 显示 01/02/03，b 显示“23 个”等标准数量。
+ * .category-icon（卡片角标）：右上角铅笔线装饰，仅作视觉符号，不影响点击。
+ * .category-description（分类说明）：展示每类的学习内容和韵母细分说明。
+ */
 .category-card {
   position: relative;
   display: block;
@@ -879,6 +960,11 @@ p {
   font-size: 13px;
 }
 
+/*
+ * .category-preview（分类拼音预览）：排列真实拼音样例；内部 i 使用各条目的固定色，保持与列表、详情页一致。
+ * .preview-more（更多拼音标记）：以省略号提示卡片只展示部分样例，完整内容需进入列表查看。
+ * .category-bottom（分类卡底部）：组合“开始学习/已学会 n 个”和 SVG 右箭头，提供明确的学习反馈与导航动线。
+ */
 .category-preview {
   position: relative;
   display: -webkit-box;
@@ -950,6 +1036,14 @@ p {
   width: 16px;
 }
 
+/*
+ * .method-section（学习方法章节）：用暖灰纸色区分“看、读、认”三步学习说明。
+ * .method-heading（方法标题容器）：复用章节标题排版并增加下间距。
+ * .method-list（方法步骤列表）：桌面端三列展示三个 li 步骤，清除列表默认样式。
+ * .method-number（步骤编号）：显示 01/02/03，建立阅读顺序。
+ * .method-icon（方法线稿图标）：通过伪元素绘制基础线性图案，不依赖外部图片。
+ * .method-icon-read / .method-icon-speak / .method-icon-write（看/读/认图标）：分别表现 a 字形、ā 声调和“字”形；write 是第三步沿用的内部类名。
+ */
 .method-section {
   padding: 66px 0 72px;
   border-top: 1px solid #e3dccf;
@@ -1061,6 +1155,12 @@ p {
   line-height: 1.8;
 }
 
+/*
+ * .site-footer（站点页脚）：用顶部细线收束页面，放置品牌说明和本地学习声明。
+ * .footer-inner（页脚内容行）：在共享限宽基础上横向排列页脚品牌和隐私说明。
+ * .footer-brand（页脚品牌）：复用小号田字格标识与“拼音小练习”文字。
+ * .footer-grid（页脚小田字格）：用双线性渐变绘制橙色田字格装饰，替代外部图标资源。
+ */
 .site-footer {
   border-top: 1px solid var(--line-light);
   background: var(--paper);
@@ -1104,6 +1204,12 @@ p {
   font-size: 18px;
 }
 
+/*
+ * .inner-page（内层页面）：统一分类列表页和详情页的上下留白，与首页首屏布局区分。
+ * .detail-page（详情页语义标记）：与 page-width、inner-page 组合标识详情主体，便于后续添加详情专属覆盖。
+ * .breadcrumb（面包屑导航）：展示“首页 / 当前类别 / 当前拼音”，链接可返回上级，aria-current 项用深色标识当前位置。
+ * .category-header（分类页标题区）：左侧为类别标题和说明，右侧为该类别的学习进度卡。
+ */
 .inner-page {
   padding-top: 29px;
   padding-bottom: 78px;
@@ -1169,6 +1275,11 @@ p {
   font-size: 13px;
 }
 
+/*
+ * .category-progress-card（分类学习进度卡）：显示当前类别“已学会”的数量，并概括本地记录状态。
+ * .linear-progress（线性进度轨道）：作用于进度条外层；内部 i 的 width 由内联百分比控制，橙色填充表示完成比例。
+ * .category-header h1 sup / .list-section-heading h2 sup（标题数量角标）：以大号数字配合小号“个”显示分类或分组数量。
+ */
 .category-progress-card {
   width: 230px;
   margin-left: auto;
@@ -1217,6 +1328,11 @@ p {
   font-size: 10px;
 }
 
+/*
+ * .pinyin-section（拼音分组）：每个声母或韵母细分组的独立区域，组间保留清楚间距。
+ * .list-section-heading（列表分组标题行）：左侧为“全部声母/单韵母”等标题，右侧显示固定颜色或细分组提示。
+ * .pinyin-grid（拼音卡片网格）：桌面端六列排列所有拼音入口，使用 grid-gap 维持 iOS 12 可用间距。
+ */
 .pinyin-section {
   margin-top: 43px;
 }
@@ -1251,6 +1367,15 @@ p {
   grid-gap: 13px;
 }
 
+/*
+ * .pinyin-card（单个拼音链接卡）：显示序号、大号拼音、例词数量和箭头，::after 用 entry-color 变量绘制统一底边。
+ * .pinyin-card:hover（卡片悬停态）：轻微上移并展开类别色底边，不改变拼音本身颜色。
+ * .pinyin-card.is-learned（已学会卡片）：动态状态类，即使不悬停也完整显示底部色条，提示该项已学习。
+ * .pinyin-card-number（拼音序号）：显示当前类别中的位置，如“声母 · 01”。
+ * .pinyin-card-status（拼音状态文字）：提示“例字 · n”或“已学会”，内部 i 是状态色点。
+ * .pinyin-card-arrow（拼音卡箭头）：承载 SVG 右箭头，指向该拼音的专属详情页。
+ * .list-footnote（列表页脚提示）：用书写图标说明“点击任一拼音查看四线三格与田字格”。
+ */
 .pinyin-card {
   position: relative;
   display: block;
@@ -1374,6 +1499,16 @@ p {
   font-style: italic;
 }
 
+/*
+ * .detail-topbar（详情页顶部工具行）：放置返回当前分类列表的链接，与面包屑形成两种回退方式。
+ * .back-list（返回列表链接）：包含 SVG 左箭头，悬停时使用主题橙增强可点击反馈。
+ * .detail-hero（详情主展示区）：组合大号拼音、类别书签、发音提示、学习统计和标记按钮，顶部橙条突出当前目标。
+ * .detail-hero::before / ::after（详情装饰）：分别绘制纸面细线和右侧田字格水印，仅作背景且不拦截点击。
+ * .detail-bookmark（详情类别书签）：右侧橙色标签，内部 b 显示“正在学习”。
+ * .detail-symbol-wrap（目标拼音列）：承载类别小字和 152px 的当前拼音。
+ * .detail-category-label（目标类别标签）：说明“声母 · 23 个基础音节”等上下文。
+ * .detail-underline（目标拼音橙色下划线）：绝对定位在拼音底部，以主题色强化当前学习目标。
+ */
 .detail-topbar {
   display: -webkit-box;
   display: flex;
@@ -1504,6 +1639,14 @@ p {
   transform: rotate(-2deg);
 }
 
+/*
+ * .detail-intro（详情发音说明列）：放置发音方法、例字数量和 j/q/x 或整体认读等规则提示。
+ * .detail-tip-label（发音提示标题）：橙色小字“发音小提示”，建立说明层级。
+ * .detail-tip（发音提示正文）：展示来自本地数据的口型、舌位或书写规则。
+ * .detail-meta（详情统计信息）：用书本 SVG 和文字说明常用例字数及“带声调注音”。
+ * .learned-button（学习标记按钮）：切换当前条目的已学会状态；.is-learned 动态类切换为绿色成功态。
+ * .check-icon（学习状态图标）：显示模板传入的 + 或 ✓；未学时为灰边圆钮，已学时切换为绿色图标。
+ */
 .detail-intro {
   position: relative;
   z-index: 1;
@@ -1602,6 +1745,12 @@ p {
   color: var(--white);
 }
 
+/*
+ * .examples-section（例字练习章节）：承载“跟着拼音，认识汉字”标题和全部例字练习卡。
+ * .examples-heading（例字章节标题行）：在通用章节标题基础上加入底部说明。
+ * .tone-sample（声调样例标签）：用于详情页展示 ā á ǎ à 四声顺序，提醒先看声调再朗读。
+ * .examples-grid（例字卡网格）：桌面四列排列注音、汉字与词语；.single-example 将 ri 等单例字页面限制为单列宽卡。
+ */
 .examples-section {
   margin-top: 52px;
 }
@@ -1629,6 +1778,15 @@ p {
   grid-template-columns: minmax(0, 268px);
 }
 
+/*
+ * .example-card（单个例字练习卡）：白色纸卡内自上而下排列序号、四线三格、田字格和例词。
+ * .example-card-top（例字卡序号行）：显示“例字 01”；内部 i 使用规定的 #666666 作为非目标音节辅助文字色。
+ * .example-four-lines（例字四线三格）：复用公共四线三格并设置 86px 高度，内部 span 为带完整声调的拼音。
+ * .example-character（例字田字格）：设置 132px 正方形书写区，内部 span 显示楷体汉字。
+ * .example-word（例字词语）：在田字格下方显示词语，内部 i 是“词语”小标签。
+ * .writing-note（田字格书写说明）：底部浅橙提示条，解释中宫收紧、横平竖直等规范。
+ * .writing-note-icon（书写提示图标）：与列表脚注共享外形，使用圆形 i 信息图标提示书写规则。
+ */
 .example-card {
   position: relative;
   padding: 17px 22px 19px;
@@ -1721,6 +1879,12 @@ p {
   flex-shrink: 0;
 }
 
+/*
+ * .detail-pagination（详情前后导航）：两列放置上一个/下一个拼音，位于例字练习之后。
+ * .pagination-link（分页链接）：纸卡式链接，包含方向 SVG、分类序号和固定颜色拼音，悬停时强调边框。
+ * .pagination-next（下一项修饰类）：右对齐文字并反转箭头排列方向，明确前进关系。
+ * .pagination-back（返回分类列表卡）：在首尾位置回到当前分类列表，配合前一个或后一个链接形成完整导航。
+ */
 .detail-pagination {
   display: -webkit-box;
   display: flex;
@@ -1799,6 +1963,11 @@ p {
   font-size: 16px;
 }
 
+/*
+ * .not-found（未找到页面）：非法分类或拼音 id 的兜底卡片，集中展示错误说明和回首页按钮。
+ * .not-found-grid（404 装饰田字格）：显示一个铅笔线方格，内部 span 放置问号，呼应练习册主题。
+ * .not-found .button（未找到页主按钮）：限定返回首页按钮宽度，避免整行拉伸。
+ */
 .not-found {
   padding-top: 85px;
   padding-bottom: 100px;
@@ -1832,6 +2001,10 @@ p {
   margin-top: 28px;
 }
 
+/*
+ * 1080px 中等桌面覆盖：缩小 .main-nav 导航间距和 .header-progress 页眉进度外边距；
+ * 收紧 .hero-copy 主标题与 .hero-practice 练习纸尺寸；.pinyin-grid 改为五列，.example-card 减少内边距。
+ */
 @media (max-width: 1080px) {
   .main-nav a {
     margin-left: 19px;
@@ -1862,6 +2035,14 @@ p {
   }
 }
 
+/*
+ * 900px 平板覆盖：
+ * - .brand-name、.header-progress 和 .main-nav 缩小字号/间距，避免页眉拥挤。
+ * - .home-hero、.hero-copy、.hero-description 调整首屏比例，.hero-practice/.demo-character/.pencil 同步缩放插画。
+ * - .category-grid 与 .category-card 改为两张等宽卡片加一张通栏卡片，.category-bottom/.category-preview 重排预览。
+ * - .method-list、.method-icon 缩小三步方法区；.pinyin-grid 改四列，.examples-grid 改两列并缩放 .example-character。
+ * - .detail-hero、.detail-symbol-wrap、.detail-intro、.detail-tip 缩小详情主展示区，保留学习信息完整显示。
+ */
 @media (max-width: 900px) {
   .brand-name {
     font-size: 16px;
@@ -1987,6 +2168,15 @@ p {
   }
 }
 
+/*
+ * 720px 移动端覆盖：
+ * - .page-width/.header-inner/.footer-inner 收窄页边距；.brand/.brand-mark/.header-progress/.progress-ring 缩小，.main-nav 换行并允许横向滚动。
+ * - .home-hero 改为上下布局，.hero-copy 取消限宽，.hero-practice 居中；.continue-panel/.continue-entry 调整继续学习卡片。
+ * - .section-heading/.category-grid/.category-card/.method-list 改为单列，分类预览和底部信息改为纵向排列。
+ * - .footer-inner/.footer-brand 改为纵向页脚；.inner-page/.category-header 调整内页标题，.category-progress-card 变成全宽进度卡。
+ * - .pinyin-grid 改三列，.pinyin-card 缩小；.detail-hero/.detail-symbol-wrap/.detail-intro/.detail-meta/.learned-button/.detail-bookmark 改为适合单手阅读的详情布局。
+ * - .examples-heading、.detail-pagination 和 .pagination-link 收紧间距；进度条、下划线和水印均保留固定像素尺寸，不依赖新版 CSS。
+ */
 @media (max-width: 720px) {
   .page-width,
   .header-inner,
@@ -2260,6 +2450,16 @@ p {
   }
 }
 
+/*
+ * 480px 小屏手机覆盖：
+ * - .brand-name/.eyebrow/.hero-copy/.hero-description 缩小文字；.hero-actions/.button/.text-link 让操作按钮通栏，便于触控。
+ * - .hero-practice/.paper-tab/.demo-pinyin/.demo-character/.pencil 等比缩小首页练习纸；.continue-entry 及其子元素压缩排版。
+ * - .section-heading/.section-kicker/.category-card/.category-header/.list-section-heading 调整章节标题和分类进度卡。
+ * - .pinyin-section/.pinyin-grid/.pinyin-card/.pinyin-card-number/.pinyin-card-status/.pinyin-card-arrow 缩小三列拼音卡，.list-footnote 改为紧凑提示。
+ * - .back-list/.detail-hero/.detail-symbol-wrap/.detail-tip/.detail-meta 进一步缩小详情首屏；.examples-grid 与 .single-example 改两列/单列。
+ * - .example-card/.example-four-lines/.example-character/.example-word 缩小练习卡但保留四线三格和田字格结构；.writing-note 改为紧凑书写提示。
+ * - .pagination-link/.pagination-next/.pagination-back 缩小前后导航，隐藏次要箭头以防文字溢出。
+ */
 @media (max-width: 480px) {
   .page-width,
   .header-inner,
@@ -2566,6 +2766,7 @@ p {
   }
 }
 
+/* 减少动态效果偏好：用户系统开启“减少动态效果”时，取消所有类的过渡、滚动动画和 transform 位移，仅保留静态样式。 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
